@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Models</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:Poppins;background:#0a0a0a;color:#fff}
+
+.header{
+text-align:center;
+padding:20px;
+font-size:26px;
+font-weight:700;
+background:linear-gradient(90deg,#ffd700,#fff,#ffd700);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.search{
+width:90%;
+margin:10px auto;
+display:block;
+padding:12px;
+border-radius:10px;
+border:none;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border-radius:12px;
+padding:12px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.btn{
+margin-top:8px;
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#25D366;
+color:#fff;
+}
+
+footer{text-align:center;padding:20px;opacity:0.6}
+</style>
+</head>
+
+<body>
+
+<div class="header" id="title"></div>
+
+<input class="search" placeholder="Search model..." onkeyup="searchModel(this.value)">
+
+<div class="grid" id="models"></div>
+
+<footer>Contact: +916267458271</footer>
+
+<script>
+
+// BRAND GET
+const brand = new URLSearchParams(location.search).get("brand");
+
+// 🔥 FULL DATA
+const data = {
+  iphone: [
+    { name: "iPhone 6", price: "₹849", quality: "Normal" },
+    { name: "iPhone 6 Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 6s", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 6s Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 7", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 7 Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 8", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 8 Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone X", price: "₹1499", quality: "HD+" },
+    { name: "iPhone XR", price: "₹1499", quality: "HD+" },
+    { name: "iPhone XS", price: "₹1499", quality: "HD+" },
+    { name: "iPhone XS Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 11", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 11 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 11 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 12", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 12 Mini", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 12 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 12 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 13", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 13 Mini", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 13 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 13 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 14", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 14 Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 14 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 14 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 15", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 15 Plus", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 15 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 15 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 16", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 16 Pro", price: "₹1499", quality: "HD+" },
+    { name: "iPhone 16 Pro Max", price: "₹1499", quality: "HD+" }
+  ],
+
+  samsung: [
+    { name: "Samsung Galaxy A55", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A10", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A10s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A20", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A20s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A30", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A30s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A50", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A50s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A51", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A52", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A52s 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A53", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A53 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A54", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A70", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A71", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A72", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A72 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A73", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A34", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A35", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A55", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A12", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A12 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A32", price: "₹1499", quality: "HD+" },
+   { name: "Samsung Galaxy A33", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A22", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A13", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A13 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A14", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A14 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A15", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A16", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy A16 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M10", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M10s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M20", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M20s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M30", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M30s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M31", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M31s", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M34", price: "₹1499", quality: "HD+" },
+   { name: "Samsung Galaxy M32", price: "₹1499", quality: "HD+" },
+   { name: "Samsung Galaxy M33", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M35", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M55", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M12", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M12 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M32", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M22", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M13", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M13 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M14", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M14 5G", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy M15", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S20", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S20 FE", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S20 Plus", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S20 Ultra", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S21", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S21 FE", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S21 Plus", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S21 Ultra", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S22", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S22 Plus", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S22 Ultra", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S23", price: "₹1499", quality: "HD+" },
+        { name: "Samsung Galaxy S23FE", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S23 Plus", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S23 Ultra", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S24", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S24 Plus", price: "₹1499", quality: "HD+" },
+    { name: "Samsung Galaxy S24 Ultra", price: "₹1499", quality: "HD+" }
+  ],
+
+  tecno: [
+    { name: "Tecno Spark Go", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Spark 6", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Spark 7", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Spark 8", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Spark 9", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Spark 10", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Camon 16", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Camon 17", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Camon 18", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Camon 19", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Pova", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Pova 2", price: "₹1499", quality: "HD+" },
+    { name: "Tecno Pova 3", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2020", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2021", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2022", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2023", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2024", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 1", price: "₹1499", quality: "HD+" },
+   { name: "Tecno Spark Go 2", price: "₹1499", quality: "HD+" },
+  ],
+
+  infinix: [
+    { name: "Infinix Hot 8", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Hot 9", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Hot 10", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Hot 11", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Hot 12", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Hot 20", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Note 7", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Note 8", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Note 10", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Note 11", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Zero 8", price: "₹1499", quality: "HD+" },
+    { name: "Infinix Zero 20", price: "₹1499", quality: "HD+" }
+  ],
+
+  motorola: [
+    { name: "Motorola G5", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G6", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G7", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G8", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G9", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G10", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G20", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G30", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G40", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G50", price: "₹1499", quality: "HD+" },
+    { name: "Motorola G60", price: "₹1499", quality: "HD+" },
+    { name: "Motorola Edge 20", price: "₹1499", quality: "HD+" },
+    { name: "Motorola Edge 30", price: "₹1499", quality: "HD+" }
+  ],
+
+  nokia: [
+    { name: "Nokia 3", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 5", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 6", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 7", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 8", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 2.2", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 3.2", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 4.2", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 5.3", price: "₹1499", quality: "HD+" },
+    { name: "Nokia 6.1", price: "₹1499", quality: "HD+" },
+    { name: "Nokia G10", price: "₹1499", quality: "HD+" },
+    { name: "Nokia G20", price: "₹1499", quality: "HD+" },
+    { name: "Nokia G21", price: "₹1499", quality: "HD+" }
+  ],
+
+  lava: [
+    { name: "Lava Z1", price: "₹1499", quality: "HD+" },
+    { name: "Lava Z2", price: "₹1499", quality: "HD+" },
+    { name: "Lava Z3", price: "₹1499", quality: "HD+" },
+    { name: "Lava Z4", price: "₹1499", quality: "HD+" },
+    { name: "Lava Blaze", price: "₹1499", quality: "HD+" },
+    { name: "Lava Blaze 5G", price: "₹1499", quality: "HD+" },
+    { name: "Lava Agni", price: "₹1499", quality: "HD+" },
+    { name: "Lava Agni 2", price: "₹1499", quality: "HD+" }
+  ],
+
+  vivo: [
+    { name: "Vivo Y1S", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y15", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y22", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y27", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y28", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y11", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y35", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y31", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y83", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y91", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y95", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y17", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y12", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y20", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y21", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y33s", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y56", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y75", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y100", price: "₹1499", quality: "HD+" },
+    { name: "Vivo Y200", price: "₹1499", quality: "HD+" },
+    { name: "Y51", price: "₹1499", quality: "HD+" },
+    { name: "Y29 5G", price: "₹1499", quality: "HD+" },
+    { name: "Y18", price: "₹1499", quality: "HD+" },
+    { name: "Y18E", price: "₹1499", quality: "HD+" },
+    { name: "Y03", price: "₹1499", quality: "HD+" },
+    { name: "Y28 5G", price: "₹1499", quality: "HD+" },
+    { name: "Y28E", price: "₹1499", quality: "HD+" },
+    { name: "Y18I", price: "₹1499", quality: "HD+" },
+    { name: "Y81", price: "₹1499", quality: "HD+" },
+    { name: "Y81I", price: "₹1499", quality: "HD+" },
+    { name: "Y02", price: "₹1499", quality: "HD+" },
+    { name: "Y03", price: "₹1499", quality: "HD+" },
+    { name: "Y04", price: "₹1499", quality: "HD+" },
+    { name: "Y200E", price: "₹1499", quality: "HD+" },
+    { name: "Y17S", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V5", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V7", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V9", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V11", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V15", price: "₹1499", quality: "HD+" },
+    { name: "V15 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V17 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V20SE", price: "₹1499", quality: "HD+" },
+    { name: "V20 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V21E", price: "₹1499", quality: "HD+" },
+    { name: "V23E", price: "₹1499", quality: "HD+" },
+    { name: "V23 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V25 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V27 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V29E", price: "₹1499", quality: "HD+" },
+    { name: "V29 PRO", price: "₹1499", quality: "HD+" },
+    { name: "V30E", price: "₹1499", quality: "HD+" },
+    { name: "V30 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V17", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V19", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V20", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V21", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V23", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V25", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V27", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V29", price: "₹1499", quality: "HD+" },
+    { name: "Vivo V30", price: "₹1499", quality: "HD+" },
+    { name: "Vivo T1", price: "₹1499", quality: "HD+" },
+    { name: "T1X", price: "₹1499", quality: "HD+" },
+    { name: "T1 PRO", price: "₹1499", quality: "HD+" },
+    { name: "T2 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Vivo T2", price: "₹1499", quality: "HD+" },
+    { name: "T2X", price: "₹1499", quality: "HD+" },
+    { name: "Vivo T3", price: "₹1499", quality: "HD+" },
+    { name: "T3X", price: "₹1499", quality: "HD+" },
+    { name: "T3 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Vivo T4", price: "₹1499", quality: "HD+" },
+    { name: "T4X", price: "₹1499", quality: "HD+" }
+  ],
+
+  oppo: [
+    { name: "Oppo A3s", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A5s", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A7", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A9", price: "₹1499", quality: "HD+" },
+    { name: "A9 2020", price: "₹1499", quality: "HD+" },
+    { name: "A5 2020", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A12", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A15", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A16", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A17", price: "₹1499", quality: "HD+" },
+    { name: "A17K", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A18", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A38", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A58", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A78", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A57 2020", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A77", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A52", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A53", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A54", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A55", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A59 5G", price: "₹1499", quality: "HD+" },
+    { name: "Oppo A79 5G", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F11", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F11 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F15", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F15 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F17 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F17", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F19", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F19 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F21", price: "₹1499", quality: "HD+" },
+    { name: "F21 PRO 5G", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F21 PRO 4G", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F23", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F25", price: "₹1499", quality: "HD+" },
+    { name: "F25 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F27", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F27 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F29", price: "₹1499", quality: "HD+" },
+    { name: "Oppo F29 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 5", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 4", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 4 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 5 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 6", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 6 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 7", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 8", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 8T", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 10", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 10 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 11 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 12", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 12 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 13", price: "₹1499", quality: "HD+" },
+    { name: "Oppo Reno 11", price: "₹1499", quality: "HD+" }
+  ],
+
+  realme: [
+    { name: "Realme 1", price: "₹1499", quality: "HD+" },
+    { name: "Realme 2", price: "₹1499", quality: "HD+" },
+    { name: "Realme 2 PRO", price: "₹1499", quality: "HD+" },
+    { name: "Realme 3", price: "₹1499", quality: "HD+" },
+    { name: "Realme 5", price: "₹1499", quality: "HD+" },
+    { name: "Realme 6", price: "₹1499", quality: "HD+" },
+    { name: "Realme 7", price: "₹1499", quality: "HD+" },
+    { name: "Realme 8", price: "₹1499", quality: "HD+" },
+    { name: "Realme 9", price: "₹1499", quality: "HD+" },
+    { name: "Realme 10", price: "₹1499", quality: "HD+" },
+    { name: "Realme 11", price: "₹1499", quality: "HD+" },
+    { name: "Realme 12", price: "₹1499", quality: "HD+" },
+    { name: "Realme 13", price: "₹1499", quality: "HD+" },
+    { name: "Realme 14", price: "₹1499", quality: "HD+" },
+    { name: "Realme C2", price: "₹1499", quality: "HD+" },
+    { name: "Realme C3", price: "₹1499", quality: "HD+" },
+    { name: "Realme C11", price: "₹1499", quality: "HD+" },
+    { name: "Realme C15", price: "₹1499", quality: "HD+" },
+    { name: "Realme C25", price: "₹1499", quality: "HD+" },
+    { name: "Realme C35", price: "₹1499", quality: "HD+" },
+    { name: "Realme C51", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 10", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 20", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 30", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 50", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 60", price: "₹1499", quality: "HD+" },
+    { name: "Realme Narzo 70", price: "₹1499", quality: "HD+" }
+    ],
+    
+  oneplus: [
+    { name: "OnePlus 3", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 3T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 5", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 5T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 6", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 6T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 7", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 7 Pro", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 7T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 7T Pro", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 8", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 8 Pro", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 8T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 9", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 9 Pro", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 9R", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 9RT", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 10 Pro", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 10R", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 10T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 11", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 11R", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 12", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 12R", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 13", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus 13R", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 2", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 2 Lite", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 3", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 3 Lite", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 4", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord CE 4 Lite", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord 2", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord 2T", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord 3", price: "₹1499", quality: "HD+" },
+    { name: "OnePlus Nord 4", price: "₹1499", quality: "HD+" }
+  ],
+
+  redmi: [
+    { name: "Redmi Note 4", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 5", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 5 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 6", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 6 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 7", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 7 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 7", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 8", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 8 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 9", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 9A", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 10A", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 10C", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 12C", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 12 5G", price: "₹1499", quality: "HD+" },
+    { name: "Redmi 13 5G", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 9 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 9 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 10 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 10", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 10 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 11", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 11 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 11 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 12", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 12 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 12 Pro Max", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 13", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 13 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 13 Pro Plus", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 14", price: "₹1499", quality: "HD+" },
+    { name: "Redmi Note 14 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M2 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M2", price: "₹1499", quality: "HD+" },
+    { name: "Poco M3", price: "₹1499", quality: "HD+" },
+    { name: "Poco M3 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M4 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M5 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M4", price: "₹1499", quality: "HD+" },
+    { name: "Poco M5", price: "₹1499", quality: "HD+" },
+    { name: "Poco M6", price: "₹1499", quality: "HD+" },
+    { name: "Poco M6 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco M7", price: "₹1499", quality: "HD+" },
+    { name: "Poco M7 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco X2", price: "₹1499", quality: "HD+" },
+    { name: "Poco X2 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco X3 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco X3", price: "₹1499", quality: "HD+" },
+    { name: "Poco X4", price: "₹1499", quality: "HD+" },
+    { name: "Poco X5 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco X5", price: "₹1499", quality: "HD+" },
+    { name: "Poco X6 Pro", price: "₹1499", quality: "HD+" },
+    { name: "Poco X6", price: "₹1499", quality: "HD+" }
+  ]
+};
+
+// SELECT
+let models = data[brand] || [];
+
+// TITLE
+document.getElementById("title").innerText = brand.toUpperCase()+" MODELS";
+
+// SHOW
+function show(list){
+let html="";
+list.forEach(m=>{
+html+=`
+<div class="card">
+<h3>${m.name}</h3>
+<p>Price: ${m.price}</p>
+<p>Quality: ${m.quality}</p>
+<button class="btn" onclick="contact()">WhatsApp</button>
+</div>`;
+});
+document.getElementById("models").innerHTML=html;
+}
+
+// SEARCH
+function searchModel(val){
+let f=models.filter(x=>x.name.toLowerCase().includes(val.toLowerCase()));
+show(f);
+}
+
+// INIT
+show(models);
+
+// WHATSAPP
+function contact(){
+  window.location.href = "https://api.whatsapp.com/send?phone= +916267458271";
+}
+
+</script>
+
+</body>
+</html>
